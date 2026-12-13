@@ -1,0 +1,77 @@
+{
+  "name": "dsh-cmdgo-provider",
+  "version": "0.9.9",
+  "description": "CommandCode Go 套餐供应商：/alpha/generate CLI 网关（官方 CLI 指纹伪装）接入 DSH 模型列表 + OAuth 登录（多账号池轮询/故障转移）+ 每账号 5 小时/周/月额度显示 + 会话右上角额度 HUD（全部账号合计 + 实测平均单次消耗推算的理论调用次数 + 会话级缓存读/写与命中率台账）+ 视觉模型多模态（图像输入）+ 工具调用双射与请求形状自愈",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "PORTING.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "smoke": "node scripts/smoke-protocol.mjs && node scripts/smoke-repair.mjs && node scripts/smoke-go-plan.mjs && node scripts/smoke-request-stats.mjs && node scripts/smoke-meter.mjs && node scripts/smoke-client.mjs && node scripts/smoke-empty-turn.mjs && node scripts/smoke-retry.mjs && node scripts/smoke-settings.mjs && node scripts/smoke-settings-projection.mjs && node scripts/smoke-image-target.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "commandcode",
+    "commandcode-go",
+    "cmdgo",
+    "llm-provider",
+    "oauth"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots"
+      ],
+      "platform": "web"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.0.1 <5",
+    "@deepseek-ai/cosmokit": ">=1.8.0 <2",
+    "@deepseek-ai/dsh-credentials": ">=0.1.0-rc.6 <0.2.0 || ^0.2.0-rc.1",
+    "@deepseek-ai/dsh-launch-environment": ">=0.1.0-rc.6 <0.2.0 || ^0.2.0-rc.1",
+    "@deepseek-ai/dsh-llm": ">=0.1.0-rc.6 <0.2.0 || ^0.2.0-rc.1",
+    "@deepseek-ai/dsh-settings": ">=0.1.0-rc.6 <0.2.0 || ^0.2.0-rc.1",
+    "@deepseek-ai/dsh-timeout": ">=0.1.0-rc.6 <0.2.0 || ^0.2.0-rc.1",
+    "@deepseek-ai/dsh-util-values": ">=0.1.0-rc.6 <0.2.0 || ^0.2.0-rc.1",
+    "@deepseek-ai/schemastery": "^3.18.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.1",
+    "typescript": "^5.9.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zm-114514/dsh-cmdgo-provider.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zm-114514/dsh-cmdgo-provider/issues"
+  },
+  "homepage": "https://github.com/zm-114514/dsh-cmdgo-provider#readme",
+  "publishConfig": {
+    "access": "public"
+  }
+}
